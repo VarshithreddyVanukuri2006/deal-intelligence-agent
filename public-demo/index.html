@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0e1625">
+    <meta name="description" content="A static showcase of fictional deal examples. No Hindsight connection or live AI reflection.">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+    <title>Fieldnotes · Synthetic Deal Showcase</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to examples</a>
+    <header class="topbar">
+      <a class="brand" href="#main" aria-label="Fieldnotes synthetic showcase">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>fieldnotes<span class="brand-sub">DEAL INTELLIGENCE</span></span>
+      </a>
+      <span class="showcase-label"><span class="status-dot" aria-hidden="true"></span>STATIC SHOWCASE</span>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">A FICTIONAL WALKTHROUGH</p>
+          <h1 id="page-title">Find the signal<br>in the <em>conversation.</em></h1>
+          <p class="hero-intro">Browse four made-up deal stories and compare the objection, response, and outcome. This is a visual example of the product idea—not a live intelligence session.</p>
+          <div class="hero-meta">
+            <span class="local-pill">✦ No account or setup</span>
+            <span class="hero-note">Search and filter the sample cards below.</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="orb-core">✦</div>
+          <span class="art-label">SYNTHETIC / 04</span>
+          <span class="art-spark"></span>
+        </div>
+      </section>
+
+      <aside class="notice" aria-label="Important demo limitation">
+        <span class="notice-icon" aria-hidden="true">!</span>
+        <div>
+          <strong>SYNTHETIC EXAMPLES ONLY</strong>
+          <p>Every company, role, objection, response, and outcome below is fictional. This static showcase does not connect to Hindsight, use real memory, or provide a live AI reflection.</p>
+        </div>
+      </aside>
+
+      <section class="examples" aria-labelledby="examples-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE SAMPLE LIBRARY</p>
+            <h2 id="examples-title">Four fictional fieldnotes</h2>
+          </div>
+          <span id="example-count" class="count" role="status" aria-live="polite">4 examples</span>
+        </div>
+
+        <div class="toolbar" role="search">
+          <label class="search-box">
+            <span class="sr-only">Search fictional examples</span>
+            <span aria-hidden="true">⌕</span>
+            <input id="search" type="search" autocomplete="off" placeholder="Search examples, objections, responses…">
+          </label>
+          <div class="filter-group" role="group" aria-label="Filter examples by synthetic outcome">
+            <button type="button" class="filter-button" data-filter="all" aria-pressed="true">All examples</button>
+            <button type="button" class="filter-button" data-filter="success" aria-pressed="false">Synthetic successes</button>
+            <button type="button" class="filter-button" data-filter="failure" aria-pressed="false">Synthetic failures</button>
+          </div>
+        </div>
+
+        <div id="example-list" class="example-list" aria-label="Fictional deal examples"></div>
+        <p id="empty-state" class="empty-state" hidden>No synthetic examples match. Try another search or filter.</p>
+      </section>
+
+      <section class="reflection-note" aria-labelledby="reflection-title">
+        <div class="reflection-icon" aria-hidden="true">↗</div>
+        <div>
+          <p class="eyebrow">WHAT THIS IS NOT</p>
+          <h2 id="reflection-title">No generated answer is hiding here.</h2>
+          <p>The mixed fictional outcomes are for browsing only. They are not queried, summarized, or reflected on by an AI model. A real Hindsight reflection belongs in the separate, privately configured app.</p>
+        </div>
+      </section>
+
+      <footer>
+        <span>FIELDNOTES · PUBLIC STATIC SHOWCASE</span>
+        <span>Fictional examples · No Hindsight · No live AI reflection</span>
+      </footer>
+    </main>
+  </body>
+</html>

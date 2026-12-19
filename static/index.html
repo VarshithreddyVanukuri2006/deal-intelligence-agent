@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111a2b">
+    <title>Deal Intelligence — Fieldnotes</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Fieldnotes Deal Intelligence home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>fieldnotes<span class="brand-sub">DEAL INTELLIGENCE</span></span>
+      </a>
+      <div class="topbar-right">
+        <span class="connection"><span class="status-dot" aria-hidden="true"></span><span id="hindsight-status">Hindsight not configured</span></span>
+        <button id="demo-toggle" class="demo-toggle" type="button" aria-pressed="false">Try synthetic demo</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">YOUR DEAL ROOM, WITH A MEMORY</p>
+          <h1 id="page-title">Every conversation<br>leaves a <em>signal.</em></h1>
+          <p class="hero-intro">Capture the details behind each deal. Reflect across your history to find what moves a conversation forward.</p>
+          <div class="hero-meta">
+            <span class="local-pill"><span aria-hidden="true">✦</span> Local-first workspace</span>
+            <span class="hero-note">Your notes stay on this device unless you choose Hindsight.</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="orb-core"><span>✦</span></div>
+          <div class="art-label art-label-top">SIGNAL / 01</div>
+          <div class="art-label art-label-bottom">CONTEXT → CLARITY</div>
+          <div class="art-spark spark-one"></div><div class="art-spark spark-two"></div>
+        </div>
+      </section>
+
+      <div id="demo-banner" class="demo-banner" hidden role="status">
+        <span class="demo-badge">SYNTHETIC DEMO</span>
+        <span>Fictional deal details and outcomes, including synthetic successes and failures. Demo data stays in memory and is never saved or sent to Hindsight.</span>
+      </div>
+
+      <section class="workspace" aria-label="Deal workspace">
+        <div class="left-column">
+          <section class="panel deal-panel" aria-labelledby="form-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">FIELDNOTE</p>
+                <h2 id="form-title">Record a deal</h2>
+              </div>
+              <span class="step-mark" aria-hidden="true">01</span>
+            </div>
+            <p class="panel-hint">Keep the useful context. Add outcomes only when you know them.</p>
+
+            <form id="deal-form">
+              <input id="deal-id" type="hidden">
+              <label for="deal-name">Deal name <span class="required">Required</span></label>
+              <input id="deal-name" name="deal_name" type="text" maxlength="180" required placeholder="e.g. Northstar — annual renewal">
+              <div class="field-row">
+                <div>
+                  <label for="stage">Deal stage</label>
+                  <select id="stage" name="stage">
+                    <option value="">Choose stage</option>
+                    <option>Discovery</option><option>Evaluation</option><option>Proposal</option><option>Negotiation</option><option>Closed</option><option>Other</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="stakeholder">Stakeholder</label>
+                  <input id="stakeholder" name="stakeholder" type="text" maxlength="500" placeholder="Role, priorities, influence">
+                </div>
+              </div>
+              <label for="objection">Objection or concern</label>
+              <textarea id="objection" name="objection" rows="2" maxlength="10000" placeholder="What gave them pause?"></textarea>
+              <div class="field-row">
+                <div>
+                  <label for="competitor">Alternative / competitor</label>
+                  <input id="competitor" name="competitor" type="text" maxlength="500" placeholder="Vendor, status quo, or none">
+                </div>
+                <div>
+                  <label for="pricing">Pricing discussed</label>
+                  <input id="pricing" name="pricing" type="text" maxlength="1000" placeholder="Currency, structure, context">
+                </div>
+              </div>
+              <label for="response">Your response</label>
+              <textarea id="response" name="response" rows="3" maxlength="10000" placeholder="What did you say or do next?"></textarea>
+              <label for="outcome">Outcome <span class="optional">Optional — leave blank until known</span></label>
+              <textarea id="outcome" name="outcome" rows="2" maxlength="10000" placeholder="Record only a verified outcome"></textarea>
+              <div class="share-choice">
+                <input id="share-hindsight" type="checkbox">
+                <label for="share-hindsight">Retain this note in my configured Hindsight bank</label>
+              </div>
+              <p class="privacy-hint">Only the fields above are sent, and only when checked. Hindsight must be configured by you.</p>
+              <div class="form-actions">
+                <button id="save-deal" class="primary-button" type="submit"><span>Save fieldnote</span><span aria-hidden="true">↗</span></button>
+                <button id="cancel-edit" class="text-button" type="button" hidden>Cancel edit</button>
+              </div>
+              <p id="form-message" class="form-message" aria-live="polite"></p>
+            </form>
+          </section>
+        </div>
+
+        <div class="right-column">
+          <section class="panel reflect-panel" aria-labelledby="reflect-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">PATTERN FINDER</p>
+                <h2 id="reflect-title">What worked?</h2>
+              </div>
+              <span class="reflect-icon" aria-hidden="true">↗</span>
+            </div>
+            <p class="panel-hint">Ask Hindsight to reflect across the memories in your configured bank. Responses are grounded in that bank—not this browser's local list.</p>
+            <form id="reflect-form">
+              <label class="sr-only" for="reflect-question">Question about your deals</label>
+              <textarea id="reflect-question" rows="2" maxlength="2000" placeholder="What responses helped move pricing objections forward?" required></textarea>
+              <button id="reflect-button" class="reflect-button" type="submit">Reflect across deals <span aria-hidden="true">→</span></button>
+            </form>
+            <div id="reflect-result" class="reflect-result" aria-live="polite" hidden></div>
+          </section>
+
+          <section class="deals-section" aria-labelledby="deals-title">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">YOUR LIBRARY</p>
+                <h2 id="deals-title">Recent fieldnotes <span id="deal-count" class="count">0</span></h2>
+              </div>
+              <button id="new-deal" class="new-button" type="button"><span aria-hidden="true">＋</span> New</button>
+            </div>
+            <div id="deal-list" class="deal-list" aria-live="polite"></div>
+          </section>
+        </div>
+      </section>
+      <footer>
+        <span>FIELDNOTES · PRIVATE BY DEFAULT</span>
+        <span>Local journal. Deliberate sharing. No fabricated wins.</span>
+      </footer>
+    </main>
+  </body>
+</html>
